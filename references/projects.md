@@ -72,8 +72,8 @@ Claude 讀取本檔內容，整理成 `projects_data.json` 後再呼叫腳本）
   area: 新北市板橋區
   developer: 潤泰創新國際（上市 9945）
   toestate: project 24821
-  room_filter: 先看 A8／A9 1房1廳1衛 14.5坪（11~27F每層2戶），2房25.8~26坪次之，3房列參考；2026-12-06 房仲暫抓1,400萬
-  floorplans: references/floorplans/runtai_hengcui_11-27F.jpg、runtai_hengcui_1F.jpg
+  room_filter: 先看 A8／A9 1房1廳1衛 14.57坪（3~27F每層2戶），2房25.81~26.06坪次之，3房列參考；2026-12-06 房仲暫抓1,400萬；一戶一車（1房也要搭車位）
+  floorplans: references/floorplans/runtai_hengcui_A8.jpg、runtai_hengcui_typical_EDM.jpg、runtai_hengcui_11-27F.jpg、runtai_hengcui_1F.jpg、runtai_hengcui_zoning.jpg
 
 - name: 新濠岳
   address: 新北市土城區中央路四段125巷、福田路口（接待中心 福田路與福城街口）
@@ -311,4 +311,7 @@ Claude 讀取本檔內容，整理成 `projects_data.json` 後再呼叫腳本）
 > - 1房為 **A8／A9 14.5坪**（11~27F每層2戶），一進門旁邊就是衛浴、臥室有門；推算約朝北，以合約附圖為準。
 > - 房仲電話：**總價暫抓1,400萬**（約96.6萬/坪）、戶數所剩不多。官方價目表未公開，ToEstate 尚無成交；鄰近新案參考價88.8萬/坪。
 > - 基地約1,435坪、公設比約35.43%、坡平車位299個、樓高3米6；**預計2030年完工**，晚於新青安申辦期限，決策卡改為不套新青安。
+
+> **2026-12-06（二）潤泰峘翠 EDM 與業務回覆**：A8／A9 精確坪數 **14.57坪**（A8 傢俱配置圖適用 3~27F），進門旁衛浴、淋浴乾濕分離、臥室有門。
+> 業務 LINE：A8／A9 所剩不多，**一戶一車規劃，1房也要搭車位**。附近昇陽匯翠-松翠坡道平面車位實登中位280萬；若房仲說的1,400萬不含車位，總價約1,680萬【試算】。決策卡改以1,680萬計，待確認1,400萬是否含車位。
 
