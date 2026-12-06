@@ -1,0 +1,169 @@
+<title>雙北建案決策卡</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money decision read in 30 seconds
+   IDEA a control-room board: one readout (your cash) against a strip per project
+   PICTURE strips of cash needed vs your 自備 line, shortfall in alarm red, monthly payment at the end
+   COLOUR steel panel, white ground, black ink, alarm red for shortfalls and 關注
+   TYPE Inter Tight 700 numbers/titles + Inter / system CJK text
+   LAYOUT laptop: readout 40% left, strips 60% right, cards in two columns below; phone: title, strips, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#23292e);--ink:light-dark(#0b0d0e,#eef1f3);--soft:light-dark(#4a5258,#a9b2b9);--line:light-dark(#b9c2c9,#3a4249);--track:light-dark(#eef1f3,#2c3338);--red:light-dark(#d41f15,#ff5a4e);--card:light-dark(#ffffff,#1c2024)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3.5vw,48px))}
+.board{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.board{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",Inter,"PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.own{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.own label{font-weight:600}
+.own input{font:700 34px/1 "Inter Tight",Inter,sans-serif;width:4.2em;padding:6px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.own input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.steps{display:flex;gap:6px}
+.steps button{font:600 16px Inter,sans-serif;min-width:44px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.steps button:hover{background:var(--bg)}
+.steps button:active{transform:translateY(1px)}
+.finding{font-size:19px;line-height:1.45;margin:0 0 10px}
+.finding b{color:var(--red)}
+.note{font-size:13px;color:var(--soft);margin:0}
+.strips{display:grid;gap:7px}
+.strip{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+.strip .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.strip .nm.f::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.bar{position:relative;height:18px;background:var(--track);border-radius:3px}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--ink);border-radius:3px 0 0 3px}
+.bar s{position:absolute;top:0;bottom:0;background:var(--red)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red);text-decoration:none}
+.strip .v{font:600 14px "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:2px 0 10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+h2{font:700 24px/1.2 "Inter Tight",Inter,"PingFang TC",sans-serif;letter-spacing:-.01em;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px}
+h2:first-child{margin-top:0}
+h2 small{font:400 14px Inter,sans-serif;color:var(--soft)}
+h2.focus{color:var(--red)}
+.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card.f{border:2px solid var(--red)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.head .nm{font:700 19px/1.25 "Inter Tight",Inter,"PingFang TC",sans-serif}
+.chip{font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap}
+.chip.go{background:var(--ink);color:var(--bg)}
+.pay{margin-left:auto;white-space:nowrap;font-size:14px}
+.pay b{font:700 22px "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.num{font-size:14px;color:var(--soft);margin:6px 0 10px}
+.num .bad{color:var(--red);font-weight:600}
+.num .ok{color:var(--ink);font-weight:600}
+.l{margin:4px 0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
+.l b{font-weight:600}
+details{margin-top:8px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);min-height:32px;display:flex;align-items:center}
+details p{margin:6px 0}
+.foot{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) max-content;font-size:13px}.pay{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.bar i,.bar s,.bar u{transition:left .25s,width .25s}}
+</style>
+
+<section class="band top">
+ <div class="wrap board">
+  <div>
+   <h1 id="ttl">雙北建案・30 秒決策卡</h1>
+   <div class="own">
+    <label for="own">我的自備款</label>
+    <input id="own" type="number" min="100" max="800" step="10" inputmode="numeric" value="200" aria-label="自備款（萬）">
+    <span>萬</span>
+    <span class="steps"><button type="button" id="dn" aria-label="減 10 萬">−10</button><button type="button" id="up" aria-label="加 10 萬">+10</button></span>
+   </div>
+   <p class="finding" id="finding">—</p>
+   <p class="note" id="asof"></p>
+  </div>
+  <div>
+   <div class="legend"><span style="--k:var(--ink)">自備款付得起的部分</span><span style="--k:var(--red)">還差的現金</span><span>右側＝月付（萬）</span></div>
+   <div class="strips" id="strips"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div id="groups"></div>
+  <p class="foot">月付＝新青安 1.775%（30 年、上限 1,000 萬；標記不套新青安的案子跳過）＋員工貸款 1.95%（40 年、上限 1,800 萬）補足自備款以外的金額。需現金＝只靠銀行成數時要自備的錢（含稅費）。分組與「因為／下一步」是依談判觀點做的判斷，數字來自每週看屋清單；標【試算】者為推估，不是報價。</p>
+ </div>
+</section>
+
+<script id="cards-data" type="application/json">{"asof": "2026-12-05", "cards": [{"name": "長虹MVP B6", "district": "台北萬華", "stage": "預售・已上樑・2028Q1・待訂", "ask_mid": 106.8, "deal_median": 96.8, "entry_total": 1499, "monthly": 4.05, "public_pct": 32.89, "liquefaction": "中", "verdict": "可談・壓錨點", "lever": "價目表B6-12F 1,499萬、B5-9F 1,483萬；同坪8F~11F實登1,400~1,440萬（11F上個月1,438萬），9F成交比B5-9F報價低3.4%；B5剩8~15F、B6剩12~15F，2026年同坪只成交2筆", "risk": "1~3F是西門消防分隊（推估每天救護出勤8~9次），窗是中空玻璃、隔音約30分貝擋不住鳴笛；自備25%約375萬分期付，200萬只夠付到工程期款；與社宅同棟；貸款75%要看銀行估價", "monthly_qy": 3.77, "loan_ratio": 0.7, "fees": 18.5, "tier": "go", "tag": "待訂", "one": "1,390難：8F以上同坪沒低過1,400，合理落點約1,440", "next": "開1,390、目標1,440、上限1,460；卡價就改要陽台門升級膠合玻璃或送隔音內窗；簽約前要窗的CNS測試報告、合約審閱5天、先問銀行估價", "focus": true}, {"name": "將捷MRT", "district": "新北中和", "stage": "成屋・2026-04完工・已辦移轉", "ask_mid": 88.5, "deal_median": 82.9, "entry_total": 1300, "monthly": 3.51, "public_pct": 37.8, "liquefaction": "低", "verdict": "可談・籌碼多", "lever": "實登低於開價3~9%；ToEstate已見15筆移轉登記（建物完成2026-04），1房15坪級成交1,228~1,439萬", "risk": "公設比約38%、高架噪音震動、可售戶僅約38戶", "monthly_qy": 3.26, "loan_ratio": 0.7, "fees": 16.5, "tier": "go", "tag": "可談", "one": "成屋已交屋，實登比開價低 3~9%", "next": "拿 1房成交 1,228~1,439萬壓價；簽約要先付 25%"}, {"name": "民生新埔", "district": "新北板橋", "stage": "成屋", "ask_mid": 81.5, "deal_median": 78.5, "entry_total": 1088, "monthly": 3.36, "public_pct": 36, "liquefaction": "中", "verdict": "可談", "lever": "1房實登中位78.5萬；公設比35~40%說法不一、高架橋噪音都是議價點；2026-08 1房15.31坪成交1,120萬（73.2萬），低於1房中位", "risk": "公設比資料分歧，需現場確認", "monthly_qy": 3.12, "loan_ratio": 0.8, "fees": 13.5, "tier": "go", "tag": "可談", "one": "成屋；8月 1房成交 73.2萬/坪，低於中位 78.5萬", "next": "用 73.2萬當錨點，現場確認公設比"}, {"name": "晴空大地", "district": "新北三重", "stage": "預售・2027Q4", "ask_mid": 81, "deal_median": 78.2, "entry_total": 988, "monthly": 3.05, "public_pct": 34.8, "liquefaction": "高", "verdict": "觀望", "lever": "近6月實登78.2萬，開價76~86萬；約1,300戶量體，轉手競爭多", "risk": "液化潛勢六案唯一『高』、網評不給客變、北環段2030年底才完工", "monthly_qy": 2.83, "loan_ratio": 0.8, "fees": 12.5, "tier": "wait", "tag": "觀望", "one": "液化潛勢高、約1,300戶，轉手競爭多", "next": "等低於近6月實登 78.2萬的價格再談"}, {"name": "敦南之森", "district": "新北新店", "stage": "預售・2027下半年", "ask_mid": 66, "deal_median": 66.3, "entry_total": 999, "monthly": 3.08, "public_pct": 35.8, "liquefaction": "低", "verdict": "價格已貼實登", "lever": "開價62~70萬與實登中位66.3萬幾乎一致，殺價空間小，改談車位或贈品；09-25~09-30新增5筆皆含傢俱設備費", "risk": "客變截止日與加減價表未公開", "monthly_qy": 2.86, "loan_ratio": 0.8, "fees": 12.5, "tier": "go", "tag": "可談車位", "one": "開價已貼實登（66.3萬/坪），房價殺不動", "next": "改談車位價與贈品，問客變截止日"}, {"name": "文德好境", "district": "台北內湖", "stage": "中古・2019-07完工（實登）", "ask_mid": null, "deal_median": 89.7, "entry_total": 1165, "monthly": 3.14, "public_pct": 39, "liquefaction": "低", "verdict": "先調謄本", "lever": "近1年實登中位89.7萬；實登記建物完成2019-07-16（屋齡約7年），仍建議調謄本確認", "risk": "公設比39%、室內實坪小、套房貸款常僅6~7成", "monthly_qy": 2.92, "loan_ratio": 0.7, "fees": 32, "tier": "wait", "tag": "先調謄本", "one": "屋齡與貸款成數未確認（實登記 2019 完工）", "next": "調謄本，問銀行 1房能貸幾成"}, {"name": "新濠漾英倫 A2", "district": "新北三重", "stage": "預售・2030Q2完工", "ask_mid": 82.8, "deal_median": 84.1, "entry_total": 1496, "monthly": 4.33, "public_pct": 35.8, "liquefaction": "中", "verdict": "觀望・不二價", "lever": "A2-10F付款表1,496萬（82.8萬/坪，不含車位），略低於同坪18.06坪實登中位84.1萬（8F 1,498萬、10F 1,514萬）；不二價下價格難談，可談車位（報240萬，實登車位中位205萬）與付款條件；B2為同型鏡像（朝北）；A10為套房約12坪，1房實登1,026~1,134萬", "risk": "系列不二價、階段性調漲；A2／B2次臥看圖無對外窗（疑似暗房）；付款表銀行貸款75%，交屋前自備約299萬＋交屋保留款75萬；全案中位85.1萬高於ToEstate鄰近新案參考價77.8萬約9%、三重中古58.6萬約45%；2030Q2才完工；公設比35.8%", "monthly_qy": 4.06, "loan_ratio": 0.75, "fees": 12.0, "tier": "wait", "tag": "不二價", "one": "不二價沒得談；2030 完工趕不上新青安", "next": "只談車位（報 240萬，實登 205萬）與付款條件"}, {"name": "福容雙捷A+ 2房", "district": "新北土城", "stage": "預售・2028Q2完工・地上權", "ask_mid": 52.5, "deal_median": 48.1, "entry_total": 1118, "monthly": 3.02, "public_pct": 35, "liquefaction": "低", "verdict": "總價最低・先算地上權", "lever": "11-22致電：只剩2房含車位、總價未定；同類實登20.15坪3F 1,118萬、20.06坪1,147~1,167萬（含車位170~200萬）；全案實登中位48.1萬/坪，網路稱開價52~53萬，報價高於實登就拿實登壓；頂埔站約50米", "risk": "地上權（網路資訊70年）：土地不屬於你、要繳地租（金額未知），房屋價值隨年限遞減、到期依契約返還；不含車位的小2房已無，必須搭車位；貸款常見最多7成、年限可能較短；新青安能否適用要問銀行；轉手客群窄；離台北市中心遠", "monthly_qy": 2.81, "qy_ok": true, "loan_ratio": 0.7, "fees": 13.0, "tier": "wait", "tag": "先算地上權", "one": "只剩2房含車位、總價未定，又是地上權", "next": "要2房含車位報價單，問地租、地上權年限、能貸幾年"}, {"name": "潤泰峘翠 1房", "district": "新北板橋", "stage": "預售・尚未開賣・完工未公布", "ask_mid": null, "deal_median": null, "entry_total": 1252, "monthly": 3.38, "public_pct": null, "liquefaction": "中", "verdict": "等開價", "lever": "還沒公開價格；鄰近新案參考價89.4萬/坪（昇陽匯翠-柏翠87.1萬、松翠90.8萬），1房14坪推估約1,250萬；板橋預售1房中位80.4萬/坪", "risk": "價格、完工時間、公設比都未公布；入場總價是推估不是報價；江子翠站約790米；28層297戶，可能晚於新青安期限；小坪數貸款常只給6~7成", "monthly_qy": 3.14, "qy_ok": true, "loan_ratio": 0.7, "fees": 15.0, "tier": "wait", "tag": "等開價", "one": "還沒開價，附近新案約89萬/坪，1房14坪推估約1,250萬", "next": "官網預約登記，拿到價目表再比；問完工年與1房格局", "focus": true}, {"name": "新濠岳 1房8F", "district": "新北土城", "stage": "預售・2029Q3", "ask_mid": 79.3, "deal_median": 77.8, "entry_total": 1250, "monthly": 3.37, "public_pct": 36, "liquefaction": "低", "verdict": "價格貼實登", "lever": "1房不含車位實登：8F 15.65坪1,215萬（2025-10）、7F 15.77坪1,227萬（2026-01）、12F 1,270萬（2026-06）；全案1房中位77.8萬/坪；693戶已備查成交371筆，還有不少戶可選", "risk": "2029Q3完工晚於新青安申辦期限，不能套新青安；693戶大社區轉手同質競爭；豪雨500/650mm情境淹0.3~0.5米；土城生活機能是使用者11-03移除的理由", "monthly_qy": 3.37, "qy_ok": false, "loan_ratio": 0.7, "fees": 15, "tier": "go", "tag": "可談", "one": "業務報1房12xx萬，跟實登8F 1,215萬差不多", "next": "問8F那戶實際坪數（15.65或15.77坪）和價目表；出價1,215萬起；順便問2房1廳1衛總價"}, {"name": "淞暘潮 D-8F", "district": "台北中山", "stage": "預售・2029上半年", "ask_mid": 130.0, "deal_median": 123.2, "entry_total": 2123, "monthly": 5.73, "public_pct": 37.8, "liquefaction": "中", "verdict": "先確認戶別", "lever": "D型16.33坪實登：7F 1,985萬、10F 2,048萬（2026-08），內插8F約2,006萬；業務報單價130萬比全案1房實登中位123.2萬高約6%", "risk": "建商淞暘建設資本額2,900萬、近年只推2案；代銷城美廣告不在北台灣十大；E-8F 3月已有成交1,780萬可能已售；公設比約37.8%；交屋2029上半年貼近新青安期限", "monthly_qy": 5.46, "qy_ok": true, "loan_ratio": 0.7, "fees": 26, "tier": "wait", "tag": "確認戶別", "one": "D-8F實登推約2,006萬，業務130萬/坪≈2,123萬；E-8F 3月已成交", "next": "先問D-8F、E型還剩哪幾樓的價目表；要履約保證方式與受託銀行；出價以D-7F 1,985萬為錨"}]}</script>
+<script>
+{
+const data=JSON.parse(document.getElementById('cards-data').textContent);
+const rows=data.cards, asof=data.asof;
+const pmt=(L,r,n)=>L<=0?0:L*(r/1200)/(1-Math.pow(1+r/1200,-n));
+const snap=v=>Math.min(800,Math.max(100,Math.round(v/10)*10));
+const cashOf=r=>Math.round(r.entry_total*(1-r.loan_ratio)+r.fees);
+const plan=(r,own)=>{const need=Math.max(0,r.entry_total+r.fees-own);const qy=r.qy_ok===false?0:Math.min(1000,r.entry_total*r.loan_ratio,need);const emp=Math.min(1800,need-qy);return Math.round((pmt(qy,1.775,360)+pmt(emp,1.95,480))*100)/100};
+const el=(t,a,x)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+const inp=document.getElementById('own');
+const cn=['零','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'];
+document.getElementById('ttl').textContent=(cn[rows.length]||rows.length)+'案・30 秒決策卡';
+document.getElementById('asof').textContent='資料日期 '+asof+'・自備款可輸入 100～800 萬';
+let own=200;
+try{const s=localStorage.getItem('own');if(s)own=snap(Number(s))}catch(e){}
+function render(){
+ inp.value=own;
+ try{localStorage.setItem('own',own)}catch(e){}
+ const list=rows.map(r=>({r,m:plan(r,own),c:cashOf(r)})).sort((a,b)=>a.m-b.m);
+ const max=Math.max(own,...list.map(x=>x.c));
+ const go=list.filter(x=>x.r.tier==='go').length, enough=list.filter(x=>x.c<=own);
+ const near=list.slice().sort((a,b)=>a.c-b.c)[0];
+ const f=document.getElementById('finding');f.textContent='';
+ f.append(`${go} 案可以談、${list.length-go} 案先別出價。`);
+ if(enough.length)f.append(`現金夠付的有 ${enough.length} 案。`);
+ else if(near){f.append(`現金沒有一案夠，最接近的是${near.r.name}，還差 `);f.append(el('b',{},`${near.c-own} 萬`));f.append('。')}
+ const st=document.getElementById('strips');st.textContent='';
+ list.forEach(x=>{
+  const row=el('div',{class:'strip'});
+  row.append(el('span',{class:'nm'+(x.r.focus?' f':''),title:x.r.name},x.r.name));
+  const bar=el('div',{class:'bar',role:'img','aria-label':`${x.r.name} 需現金 ${x.c} 萬`});
+  const paid=Math.min(x.c,own);
+  const i=el('i');i.style.width=(paid/max*100)+'%';bar.append(i);
+  if(x.c>own){const s=el('s');s.style.left=(own/max*100)+'%';s.style.width=((x.c-own)/max*100)+'%';bar.append(s)}
+  const u=el('u');u.style.left=`calc(${own/max*100}% - 1px)`;bar.append(u);
+  row.append(bar);row.append(el('span',{class:'v'},x.m.toFixed(2)));
+  st.append(row);
+ });
+ const g=document.getElementById('groups');g.textContent='';
+ const groups=[['關注','focus',x=>x.r.focus],['現在可以談','',x=>!x.r.focus&&x.r.tier==='go'],['先別出價','',x=>!x.r.focus&&x.r.tier!=='go']];
+ groups.forEach(([title,cls,fn])=>{
+  const items=list.filter(fn);if(!items.length)return;
+  const h=el('h2',cls?{class:cls}:{},title);h.append(el('small',{},`${items.length} 案・依月付排序`));g.append(h);
+  const box=el('div',{class:'cards'});
+  items.forEach(({r,m,c})=>{
+   const card=el('article',{class:'card'+(r.focus?' f':'')});
+   const hd=el('div',{class:'head'});
+   hd.append(el('span',{class:'nm'},r.name));
+   hd.append(el('span',{class:'chip'+(r.tier==='go'?' go':'')},r.tag||r.verdict||''));
+   const pay=el('span',{class:'pay'},'月付 ');pay.append(el('b',{},m.toFixed(2)));pay.append(' 萬');hd.append(pay);
+   card.append(hd);
+   const d=c-own,num=el('p',{class:'num'},`${r.district}・總價 ${r.entry_total.toLocaleString()} 萬・需現金 ${c} 萬（`);
+   num.append(el('span',{class:d>0?'bad':'ok'},d>0?`差 ${d}`:'夠'));num.append('）');
+   if(r.qy_ok===false)num.append('・不套新青安');
+   card.append(num);
+   [['因為',r.one],['下一步',r.next]].forEach(([k,v])=>{const p=el('p',{class:'l'});p.append(el('b',{},k));p.append(el('span',{},v||''));card.append(p)});
+   const dt=el('details');dt.append(el('summary',{},'細節'));
+   dt.append(el('p',{},`${r.stage}・實登 ${r.deal_median??'未知'} 萬/坪・開價 ${r.ask_mid??'未知'} 萬/坪・公設 ${r.public_pct??'未知'}%・液化 ${r.liquefaction??'未知'}`));
+   dt.append(el('p',{},'籌碼：'+(r.lever||'')));dt.append(el('p',{},'地雷：'+(r.risk||'')));
+   card.append(dt);box.append(card);
+  });
+  g.append(box);
+ });
+}
+inp.addEventListener('change',()=>{const v=Number(inp.value);if(inp.value!==''&&Number.isFinite(v))own=snap(v);render()});
+document.getElementById('dn').addEventListener('click',()=>{own=snap(own-10);render()});
+document.getElementById('up').addEventListener('click',()=>{own=snap(own+10);render()});
+render();
+}
+</script>

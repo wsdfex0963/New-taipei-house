@@ -18,6 +18,12 @@
 > 2026-11-29 移除敦北序，新增潤泰峘翠（板橋江子翠）；同日移除櫻花心綻，潤泰峘翠與長虹MVP B6 列為關注。
 > 2026-12-05 依使用者要求加回新濠岳，新增淞暘潮（台北中山）。
 
+## 決策卡
+
+- Dashboard 版：https://claude.ai/artifact/4onqhtQPnzwhbMh2Q91rz9 （資料來自 `data/negotiation_cards.json`）
+- 公開版（純 HTML，可從頁面的分享選單公開）：https://claude.ai/artifact/6QtDtQ3svCUiWm7oNpp6U6
+  更新方式：`python3 scripts/build_public_card.py` 產生 `public/decision_card.html` 後重新發佈到同一網址
+
 ## 檔案結構
 
 - `SKILL.md` — 完整執行指南（搜尋 → 填表 → 產生五份 Excel → 上傳 Drive → 回存 repo）
