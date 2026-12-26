@@ -72,8 +72,9 @@ Claude 讀取本檔內容，整理成 `projects_data.json` 後再呼叫腳本）
   area: 新北市板橋區
   developer: 潤泰創新國際（上市 9945）
   toestate: project 24821
-  room_filter: 先看 A8／A9 1房1廳1衛 14.57坪（3~27F每層2戶），2房25.81~26.06坪次之，3房列參考；2026-12-06 房仲暫抓1,400萬；一戶一車（1房也要搭車位）
-  floorplans: references/floorplans/runtai_hengcui_A8.jpg、runtai_hengcui_typical_EDM.jpg、runtai_hengcui_11-27F.jpg、runtai_hengcui_1F.jpg、runtai_hengcui_zoning.jpg
+  agency: 新聯陽實業機構（12-26 現場資料夾，以合約為準）
+  room_filter: 先看 A8／A9 1房1廳1衛 14.57坪（3~27F每層2戶），2房25.81~26.06坪次之，3房列參考；2026-12-26 價目表A8-8F 1,388萬、A9-13F 1,436萬（不含車位）；一戶一車（1房也要搭車位，全坡平）
+  floorplans: references/floorplans/runtai_hengcui_A8.jpg、runtai_hengcui_typical_EDM.jpg、runtai_hengcui_11-27F.jpg、runtai_hengcui_11-27F_site.jpg（現場版，A8／A9浴室紅框變更）、runtai_hengcui_1F.jpg、runtai_hengcui_zoning.jpg、runtai_hengcui_payment.jpg（付款表，只裁表格）、runtai_hengcui_services.jpg、runtai_hengcui_window_waterproof.jpg、runtai_hengcui_roof_waterproof.jpg、runtai_hengcui_floor_acoustic.jpg
 
 - name: 新濠岳
   address: 新北市土城區中央路四段125巷、福田路口（接待中心 福田路與福城街口）
@@ -359,3 +360,11 @@ Claude 讀取本檔內容，整理成 `projects_data.json` 後再呼叫腳本）
 > - 實價已揭露預售6筆（2026-10-30/31）：1房13F 17.61坪 1,368萬＋車位260萬（77.7萬/坪）；2房70.9~77.2萬/坪。591另一頁仍寫「尚未取得建照」，可能未更新。
 > - 預計2032上半年完工，不能套新青安。汐東線SB11（吉林街南側／南陽街西側，國道1號南側）直線約450~550米，要走跨國道人行空橋；SB11~SB15都計仍在內政部審議，目標2032通車。
 > - 液化低；高壓電塔約250米、第八公墓約440米。決策卡以不含車位1,368萬計，列「先別出價」。
+
+> **2026-12-26 潤泰峘翠現場看屋**（使用者帶回價目表、付款表、工法展示照片）：
+> - 價目表（不含車位）：A8-8F 14.57坪 1,388萬（95.26萬/坪，製表12/23）、A9-13F 1,436萬（98.56萬/坪，製表11/29）。一戶一車、全部坡道平面；車位價現場沒抄到，使用者暫抓200萬（附近松翠坡平實登中位280萬）。業務稱最多讓總價5%。
+> - 付款表：定金＋簽約7%、工程期款5期共18%（七樓／十六樓／二十三樓／屋頂四層底版、申請使照）、銀行貸款70%、交屋款5%；業務手寫預估申請使照2029/6/30、交屋約2029年底 → 仍晚於新青安期限。
+> - 11~27F配置圖（現場版）A8／A9浴室以紅框註明「圈選範圍變更將於變更設計時辦理」，簽約要寫進合約。
+> - 工法：防水保固20年、樓板隔音消能材＋橡膠緩衝材、屋頂拜鐵膜／藍盾膜、窗框防水七道；潤泰創新3大類12項服務。現場資料夾印新聯陽實業機構。
+> - ToEstate 本案仍0筆實登；鄰近新案參考價88.2萬（信心高）。決策卡改以 A8-8F 1,388萬＋車位200萬＝1,588萬計（95折約1,509萬），列「可談95折・先拿車位價」。
+
